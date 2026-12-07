@@ -1,0 +1,134 @@
+.mint-page { min-height: 100vh; padding: 132px 28px 64px; text-align: left; }
+.mint-layout { max-width: 1060px; margin: 0 auto; }
+.mint-eyebrow { color: var(--app-accent-bright); font-size: 14px; letter-spacing: 2px; }
+.mint-intro h1 { margin: 12px 0; font-size: clamp(36px, 5vw, 52px); }
+.mint-intro > p { max-width: 580px; color: var(--app-muted); font-size: 16px; }
+.mint-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 36px; }
+.mint-card { background: var(--app-surface); border: 1px solid var(--app-border-strong); border-radius: 24px; padding: 28px; min-width: 0; box-shadow: 0 20px 60px var(--app-shadow); }
+.mint-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+.mint-card-heading h2 { margin: 0; font-size: 22px; }
+.mint-network { background: var(--app-accent-soft); border: 1px solid var(--app-accent-border); color: var(--app-accent-bright); padding: 5px 10px; border-radius: 20px; font-size: 13px; white-space: nowrap; }
+.mint-card label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.mint-card label span { color: var(--app-muted); font-weight: 400; }
+.mint-card input { display: block; min-width: 0; width: 100%; border: 1px solid var(--control-border); background: var(--app-bg); border-radius: 12px; padding: 14px; color: var(--app-ink); font: inherit; font-size: 16px; }
+.mint-card input::placeholder { color: var(--app-muted); font-size: 14px; }
+a:focus-visible, summary:focus-visible, .mint-card :is(input, select, button):focus-visible { outline: 2px solid var(--app-accent-bright); outline-offset: 3px; }
+.mint-card :is(input, select):focus-visible { border-color: var(--app-accent-bright); }
+.mint-card :is(input, select) { transition: border-color .16s ease, box-shadow .16s ease; }
+.mint-card :is(input, select):hover:not(:disabled) { border-color: var(--app-accent-bright); }
+.mint-card input:disabled { opacity: .5; }
+.mint-card button { font-family: inherit; font-size: 14px; line-height: 1.4; font-weight: 600; min-height: 44px; border: 1px solid var(--control-border); border-radius: 12px; padding: 13px 16px; transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease; }
+.mint-card button:hover:not(:disabled) { border-color: var(--app-accent-bright); background: rgba(124, 92, 255, .22); color: var(--app-ink); box-shadow: 0 0 0 1px rgba(173, 152, 255, .12); }
+.mint-card button:active:not(:disabled) { transform: translateY(1px); }
+.mint-card button[aria-pressed="true"] { border-color: var(--app-accent-bright); box-shadow: inset 0 0 0 1px rgba(173, 152, 255, .18); color: #e5ddff; }
+.mint-lookup { display: flex; gap: 8px; }
+.mint-card .mint-secondary { flex-shrink: 0; border: 1px solid var(--app-accent-border); background: var(--app-accent-soft); color: var(--app-accent-bright); }
+.mint-form { margin-top: 24px; }
+.mint-form fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.mint-form #mint-amount { font-size: 28px; padding: 16px; margin-bottom: 24px; }
+.mint-helper { color: var(--app-muted); font-size: 14px; line-height: 1.6; margin-top: 10px; }
+.mint-card .mint-primary { display: block; width: 100%; border: 1px solid #a28bff; background: #6944df; color: white; margin-top: 24px; min-height: 50px; }
+.mint-card .mint-primary:hover:not(:disabled) { background: #7954ee; border-color: #c2b3ff; color: white; box-shadow: 0 4px 20px rgba(124, 92, 255, .28); }
+.mint-connect { margin-top: 24px; }
+.mint-connect .wallet-adapter-dropdown, .mint-connect .wallet-adapter-button { width: 100%; justify-content: center; max-width: 100%; }
+.mint-token-info { padding: 18px; background: var(--app-surface-strong); border: 1px solid var(--app-border); border-radius: 14px; margin-top: 20px; }
+.mint-token-heading { display: flex; align-items: center; gap: 12px; }
+.mint-token-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--app-accent-soft); color: var(--app-accent-bright); display: grid; place-items: center; font-weight: 600; }
+.mint-token-heading strong { font-size: 16px; }
+.mint-token-heading div > span { display: block; color: var(--app-muted); font-size: 13px; margin-top: 2px; }
+.mint-card dl { font-size: 14px; margin: 18px 0 0; }
+.mint-card dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-top: 1px solid var(--app-border); }
+.mint-card dt { color: var(--app-muted); flex-shrink: 0; }
+.mint-card dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.mint-address { font-family: var(--font-mono); font-size: 13px; }
+.mint-notice { color: #e9c98c; font-size: 14px; margin-top: 14px; line-height: 1.6; }
+.mint-review, .mint-receipt { margin-top: 24px; }
+.mint-card h3 { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
+.mint-simulation { color: #8eddb6; font-size: 14px; }
+.mint-back { border: 1px solid var(--control-border); background: var(--app-surface-strong); color: var(--app-ink); width: 100%; margin-top: 12px; }
+.mint-error { background: #321b25; color: #ffb6be; border: 1px solid #70404c; padding: 14px; border-radius: 12px; font-size: 14px; line-height: 1.6; margin-top: 20px; overflow-wrap: anywhere; }
+.mint-receipt p { color: var(--app-muted); font-size: 16px; }
+.mint-receipt a { display: inline-block; color: var(--app-accent-bright); font-size: 14px; margin-top: 16px; }
+.mint-guide { padding: 16px 0; }
+.mint-guide-mark { width: 54px; height: 54px; background: var(--app-accent-soft); border-radius: 16px; display: grid; place-items: center; color: var(--app-accent-bright); font-size: 30px; margin-bottom: 24px; }
+.mint-guide h2 { font-size: 30px; line-height: 1.25; margin-bottom: 16px; letter-spacing: -.7px; }
+.mint-guide p { color: var(--app-muted); font-size: 16px; line-height: 1.65; }
+.mint-guide > div:not(.mint-guide-mark) { border-top: 1px solid var(--app-border); margin-top: 24px; padding-top: 20px; }
+.mint-guide h3 { font-size: 16px; font-weight: 500; margin: 0 0 8px; }
+.mint-guide .mint-guide-footnote { font-size: 14px; margin-top: 28px; }
+.mint-tabs { display: flex; gap: 8px; padding: 5px; border-radius: 14px; background: var(--app-bg); border: 1px solid var(--app-border); margin-bottom: 24px; }
+.mint-tabs button { flex: 1; border: 1px solid var(--control-border); background: var(--app-surface); color: var(--app-muted); }
+.mint-tabs button[aria-pressed="true"] { background: var(--app-accent-soft); color: var(--app-accent-bright); }
+.mint-signer { border-bottom: 1px solid var(--app-border); padding-bottom: 24px; margin-bottom: 24px; }
+.mint-signer-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mint-signer-heading h3 { font-size: 14px; margin: 0; }
+.mint-signing-options { display: flex; gap: 6px; }
+.mint-signing-options button { border: 1px solid var(--control-border); color: var(--app-muted); background: var(--app-bg); padding: 9px 12px; }
+.mint-signing-options button[aria-pressed="true"] { color: var(--app-accent-bright); border-color: var(--app-accent-border); background: var(--app-accent-soft); }
+.mint-signer .mint-connect { margin-top: 14px; }
+.mint-key-form { margin-top: 16px; }
+.mint-key-form .mint-secondary { margin-top: 14px; width: 100%; }
+.mint-key-connected { border: 1px solid var(--app-accent-border); margin-top: 16px; background: var(--app-accent-soft); padding: 14px; border-radius: 12px; font-size: 14px; }
+.mint-key-connected > span { color: var(--app-accent-bright); }
+.mint-key-connected > p { margin-top: 8px; overflow-wrap: anywhere; }
+.mint-key-connected .mint-back { padding: 10px 14px; text-align: center; }
+#wallet-ready { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+#wallet-ready .mint-back { width: auto; margin-top: 0; }
+.mint-signer .mint-address { overflow-wrap: anywhere; }
+.mint-standard-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.mint-standard-options button { text-align: left; padding: 16px 12px; border: 1px solid var(--control-border); background: var(--app-bg); color: var(--app-ink); }
+.mint-standard-options button[aria-pressed="true"] { border-color: var(--app-accent); background: var(--app-accent-soft); }
+.mint-standard-options strong { display: block; font-size: 16px; font-weight: 500; }
+.mint-standard-options span { display: block; color: var(--app-muted); font-size: 13px; margin-top: 6px; font-weight: 400; line-height: 1.5; }
+.mint-card .mint-checkbox { display: flex; gap: 10px; align-items: center; min-height: 48px; margin-top: 20px; margin-bottom: 0; padding: 10px 12px; border: 1px solid var(--control-border); border-radius: 12px; background: var(--app-bg); }
+.mint-checkbox input { width: 18px; height: 18px; margin: 0; padding: 0; accent-color: var(--app-accent); flex-shrink: 0; }
+.mint-card .mint-checkbox span { color: var(--app-ink); }
+.mint-checkbox + .mint-helper { margin-bottom: 24px; }
+.mint-created-address { margin-top: 20px; padding: 14px; background: var(--app-surface-strong); border-radius: 12px; }
+.mint-created-address p { font-size: 14px; overflow-wrap: anywhere; }
+.mint-created-address a { margin-top: 8px; }
+.mint-metadata { margin: 24px 0; padding: 18px; border: 1px solid var(--control-border); border-radius: 14px; background: var(--app-bg); }
+.mint-metadata-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mint-metadata-heading h3 { margin: 0; font-size: 16px; }
+.mint-metadata-heading .mint-helper { margin-top: 4px; }
+.mint-metadata-heading button { white-space: nowrap; }
+#metadata-fields { border-top: 1px solid var(--app-border-strong); padding-top: 20px; margin-top: 18px; }
+#metadata-fields label:not(:first-child) { margin-top: 16px; }
+@media (max-width: 600px) { .mint-metadata-heading { align-items: stretch; flex-direction: column; } .mint-metadata { padding: 14px; } }
+@media (max-width: 800px) { .mint-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 620px; } .mint-guide h2 br { display: none; } }
+@media (max-width: 480px) { .mint-page { padding: 104px 16px 40px; } .mint-card { padding: 20px 16px; border-radius: 18px; } .mint-lookup { flex-direction: column; } .mint-card dl > div { flex-direction: column; gap: 4px; } .mint-card dd { text-align: left; } .mint-grid { margin-top: 24px; } }
+/* Standalone document foundation. No frontend assets or styles are required. */
+:root { --control-border:rgba(205,193,255,.3); --app-bg:#07060d; --app-surface:#0f0e17; --app-surface-strong:#16151f; --app-border:rgba(255,255,255,.08); --app-border-strong:rgba(255,255,255,.14); --app-ink:#f1eefc; --app-muted:#a9a4c2; --app-accent:#7c5cff; --app-accent-bright:#ad98ff; --app-accent-soft:rgba(124,92,255,.16); --app-accent-border:#6d4cc3; --app-shadow:#050408; --font-mono:ui-monospace,Consolas,monospace; color-scheme:dark; font-family:'Segoe UI',system-ui,sans-serif; color:var(--app-ink); background:var(--app-bg); line-height:1.5; }
+* { box-sizing:border-box; }
+body { margin:0; }
+[hidden] { display:none !important; }
+h1,h2,h3,p { margin:0; }
+button,input,select { font:inherit; max-width:100%; }
+button { cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+fieldset { min-width:0; margin:0; padding:0; border:0; }
+a { color:var(--app-accent-bright); }
+.studio-header { max-width:1120px; margin:0 auto; min-height:88px; display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--app-border); gap:16px; }
+.studio-brand { display:flex; align-items:center; gap:12px; color:var(--app-ink); text-decoration:none; font-size:30px; }
+.studio-brand > span { font-size:20px; font-weight:600; }
+.studio-brand small { display:block; color:var(--app-muted); font-size:13px; font-weight:400; }
+.mint-page { padding-top:48px; }
+.mint-card #app-status { margin-bottom: 16px; padding: 12px 14px; border: 1px solid var(--app-accent-border); border-radius: 12px; background: var(--app-accent-soft); color: var(--app-ink); }
+.mint-card #app-status:empty { display: none; }
+.mint-card select { width:100%; padding:12px; border-radius:12px; background:var(--app-bg); color:var(--app-ink); border:1px solid var(--control-border); min-height: 48px; }
+.mint-card #amount { font-size:28px; padding:16px; margin-bottom:24px; }
+.mint-card #existing-fields { margin-bottom:24px; }
+.mint-card .mint-token-info > strong { font-size:16px; }
+.mint-card .rpc-settings { margin-top:20px; font-size:14px; color:var(--app-muted); }
+.rpc-settings summary, .wallet-help summary { cursor: pointer; min-height: 44px; padding: 12px 14px; border: 1px solid var(--control-border); border-radius: 10px; background: var(--app-bg); color: var(--app-ink); transition: background-color .16s ease, border-color .16s ease; }
+:is(.rpc-settings, .wallet-help) summary:hover { border-color: var(--app-accent-bright); background: var(--app-accent-soft); }
+:is(.rpc-settings, .wallet-help)[open] summary { margin-bottom: 12px; }
+.wallet-help { margin-top: 14px; font-size: 14px; }
+.wallet-help code { overflow-wrap: anywhere; color: var(--app-ink); }
+.mint-helper a:hover, .mint-receipt a:hover { color: #e5ddff; text-decoration-thickness: 2px; }
+.mint-checkbox { cursor: pointer; }
+.mint-checkbox input:focus-visible { outline-offset: 4px; }
+@media (max-width: 380px) { .mint-signer-heading { align-items: flex-start; flex-direction: column; } .mint-signing-options { width: 100%; } .mint-signing-options button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .mint-card button, .mint-card :is(input, select), summary { transition: none; } .mint-card button:active:not(:disabled) { transform: none; } }
+#signer-address { overflow-wrap:anywhere; }
+@media(max-width:480px) { .mint-page { padding-top:32px; } .studio-header { padding:16px; } .mint-card-heading { flex-wrap:wrap; } }

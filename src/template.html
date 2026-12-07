@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create and mint classic SPL and Token-2022 tokens on Solana devnet.">
+  <title>Helux Token Studio</title>
+  <style>/* STUDIO_STYLES */</style>
+</head>
+<body>
+  <header class="studio-header"><a class="studio-brand" href="#">✦ <span>Helux <small>Token Studio</small></span></a><span class="mint-network">Solana devnet</span></header>
+  <main class="mint-page"><div class="mint-layout">
+    <div class="mint-intro"><span class="mint-eyebrow">TOKEN TOOLS</span><h1>Create. Mint. Build.</h1><p>Create a Solana token or mint more of one you own. Choose your settings, recipient, and signing method.</p></div>
+    <div class="mint-grid">
+      <section class="mint-card" aria-labelledby="studio-title">
+        <div class="mint-card-heading"><h2 id="studio-title">Token studio</h2><span class="mint-network">Devnet only</span></div>
+        <p id="app-status" class="mint-helper" role="status">Starting token studio…</p>
+        <noscript><p class="mint-error">Enable JavaScript to create and mint tokens.</p></noscript>
+        <form id="studio-form">
+          <fieldset id="workspace" disabled>
+            <div class="mint-tabs" role="group" aria-label="Token action">
+              <button type="button" id="create-tab" aria-pressed="true">Create token</button><button type="button" id="existing-tab" aria-pressed="false">Mint existing</button>
+            </div>
+            <div class="mint-signer">
+              <div class="mint-signer-heading"><h3>Sign with</h3><div class="mint-signing-options" role="group" aria-label="Signing method">
+                <button type="button" id="key-tab" aria-pressed="true">Private key</button><button type="button" id="wallet-tab" aria-pressed="false">Wallet</button>
+              </div></div>
+              <div id="key-entry" class="mint-key-form">
+                <label for="private-key">Private key</label><input id="private-key" type="password" placeholder="Base58 or 64-byte JSON array" autocomplete="off" spellcheck="false">
+                <p class="mint-helper">Use a devnet test key. It stays in this page’s memory, is never saved, and is never sent to the RPC server.</p>
+                <button type="button" class="mint-secondary" id="import-key">Use private key</button>
+              </div>
+              <div id="key-ready" class="mint-key-connected" hidden><span>Private-key signer ready</span><p id="key-address" class="mint-address"></p><button type="button" class="mint-back" id="clear-key">Clear private key</button></div>
+              <div id="wallet-ready" class="mint-key-connected" hidden>
+                <span>Wallet connected</span>
+                <button type="button" class="mint-back" id="change-wallet">Change wallet</button>
+              </div>
+              <div id="wallet-entry" class="mint-key-form" hidden>
+                <label for="wallet-provider">Browser wallet</label>
+                <select id="wallet-provider"><option value="phantom">Phantom</option><option value="solflare">Solflare</option><option value="backpack">Backpack</option></select>
+                <button type="button" class="mint-secondary" id="connect-wallet">Connect wallet</button>
+                <p class="mint-helper">To use a different account in the same wallet, select that account in your extension before reconnecting.</p>
+                <details class="wallet-help"><summary>Wallet connection help</summary><p class="mint-helper">Open this page on HTTPS or localhost so your wallet extension can connect. For a local copy, run <code>python3 -m http.server 8080 --directory token-studio</code> from the project folder, then open <a href="http://localhost:8080">http://localhost:8080</a>.</p></details>
+              </div>
+              <p id="signer-address" class="mint-helper mint-address" hidden></p>
+            </div>
+            <div id="create-fields">
+              <label>Token standard</label><div class="mint-standard-options" role="group" aria-label="Token standard">
+                <button type="button" id="classic-standard" aria-pressed="true"><strong>Classic SPL</strong><span>The original token standard</span></button>
+                <button type="button" id="new-standard" aria-pressed="false"><strong>Token-2022</strong><span>The newer token standard</span></button>
+              </div>
+              <label for="decimals">Decimal places</label><input aria-describedby="decimals-help" id="decimals" type="number" min="0" max="9" step="1" value="9">
+              <p id="decimals-help" class="mint-helper">Choose 0 for whole units or up to 9 for fractional units. This cannot be changed later.</p>
+              <label class="mint-checkbox"><input id="freeze-enabled" type="checkbox"><span>Enable freeze authority</span></label><p class="mint-helper">Allows your signer to freeze token accounts. Disabled by default.</p>
+              <div class="mint-metadata">
+                <div class="mint-metadata-heading"><div><h3>Token metadata</h3><p class="mint-helper">Optional name, symbol, and JSON URI for either token standard.</p></div><button id="add-metadata" class="mint-secondary" type="button" aria-pressed="false" aria-expanded="false" aria-controls="metadata-fields">Add metadata</button></div>
+                <div id="metadata-fields" hidden>
+                  <label for="metadata-name">Token name</label><input id="metadata-name" placeholder="My Token" maxlength="32" autocomplete="off" disabled><p class="mint-helper">Up to 32 UTF-8 bytes.</p>
+                  <label for="metadata-symbol">Symbol</label><input id="metadata-symbol" placeholder="MTK" maxlength="10" autocomplete="off" spellcheck="false" disabled><p class="mint-helper">Up to 10 UTF-8 bytes.</p>
+                  <label for="metadata-uri">Metadata JSON URI</label><input id="metadata-uri" aria-describedby="metadata-uri-help" placeholder="https://example.com/token.json" maxlength="200" autocomplete="off" spellcheck="false" disabled>
+                  <p id="metadata-uri-help" class="mint-helper">Use a public HTTPS, ipfs://, or ar:// URI pointing to hosted JSON with your name, symbol, description, and image URL. Upload the JSON and image before creating the token. Up to 200 UTF-8 bytes.</p>
+                  <p class="mint-notice">Uses Metaplex Token Metadata. Your signer keeps metadata update authority. Metadata is created with the token and adds an account deposit and protocol fee, shown before confirmation.</p>
+                </div>
+              </div>
+            </div>
+            <div id="existing-fields" hidden>
+              <label for="mint-address">Token mint address</label><div class="mint-lookup"><input id="mint-address" placeholder="Paste the existing token’s mint address" autocomplete="off" spellcheck="false"><button type="button" id="load-token" class="mint-secondary">Load token</button></div>
+              <div id="token-info" class="mint-token-info" hidden><strong id="token-standard"></strong><dl><div><dt>Current supply</dt><dd id="token-supply"></dd></div><div><dt>Decimals</dt><dd id="token-decimals"></dd></div><div><dt>Mint authority</dt><dd id="token-authority" class="mint-address"></dd></div></dl><p id="authority-notice" class="mint-notice" hidden></p></div>
+            </div>
+            <div class="mint-form">
+              <label id="amount-label" for="amount">Initial supply <span>(optional)</span></label><input id="amount" inputmode="decimal" placeholder="0" maxlength="280">
+              <label for="recipient">Recipient wallet <span>(optional)</span></label><input aria-describedby="recipient-help" id="recipient" placeholder="Defaults to the selected signer" autocomplete="off" spellcheck="false"><p id="recipient-help" class="mint-helper">Enter a wallet address. Its token account is created automatically when tokens are minted.</p>
+              <details class="rpc-settings"><summary>RPC settings</summary><label for="rpc-url">Devnet RPC endpoint</label><input id="rpc-url" type="url" value="https://api.devnet.solana.com" autocomplete="off" spellcheck="false"><p class="mint-helper">Use the full devnet HTTPS URL from your provider, including its API key if required. Keys must be active and allow requests from this page. Unsigned simulations, signed transactions, and public addresses are sent to this endpoint.</p><button id="public-rpc" class="mint-secondary" type="button">Use public devnet RPC</button><p class="mint-helper">The public endpoint requires no API key and may rate-limit requests.</p></details>
+              <button id="prepare" class="mint-primary" type="submit">Review token creation</button><p id="signer-hint" class="mint-helper">Import a private key or connect a wallet to continue.</p>
+            </div>
+          </fieldset>
+        </form>
+        <section id="review" class="mint-review" aria-labelledby="review-title" hidden>
+          <h3 id="review-title">Review token creation</h3><p class="mint-simulation">Simulation passed</p><dl id="review-details"></dl><p id="review-note" class="mint-helper"></p>
+          <button id="confirm" class="mint-primary" type="button">Confirm & create token</button><button id="back" class="mint-back" type="button">Back to edit</button>
+        </section>
+        <section id="receipt" class="mint-receipt" aria-labelledby="receipt-title" hidden>
+          <h3 id="receipt-title"></h3><p id="receipt-message" role="status"></p><a id="transaction-link" target="_blank" rel="noreferrer">View transaction on Explorer</a>
+          <div id="created-token" class="mint-created-address" hidden><label>Token mint address</label><p id="created-address" class="mint-address"></p><a id="token-link" target="_blank" rel="noreferrer">View token on Explorer</a></div>
+          <button id="check-confirmation" class="mint-primary" type="button">Check confirmation</button><button id="mint-more" class="mint-primary" type="button" hidden>Mint this token</button><button id="create-another" class="mint-back" type="button" hidden>Create another token</button>
+        </section>
+        <p id="error" class="mint-error" role="alert" hidden></p>
+      </section>
+      <aside class="mint-guide"><div class="mint-guide-mark" aria-hidden="true">✦</div><h2>Your tokens.<br>Your next idea.</h2><p>Create and mint directly from a single HTML file. All signing happens in your browser.</p>
+        <div><h3>Choose how to sign</h3><p>Import a private key or connect a browser wallet. Your signer needs devnet SOL for transaction fees and account deposits.</p></div>
+        <div><h3>Configure your token</h3><p>Choose classic SPL or Token-2022, decimals, and initial supply. Or load an existing mint that your signer controls.</p></div>
+        <div><h3>Review, then confirm</h3><p>Choose a recipient and check the simulation and estimated costs before signing and submitting.</p></div>
+        <p class="mint-guide-footnote">Devnet tokens are for testing. Add optional Metaplex metadata when creating either token standard. Images and descriptions come from your hosted metadata JSON. Other Token-2022 extensions are not configured.</p>
+      </aside>
+    </div>
+  </div></main>
+  <script>/* STUDIO_SCRIPT */</script>
+</body>
+</html>

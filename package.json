@@ -1,0 +1,14 @@
+{
+  "name": "helux-token-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-isolation=none test.mjs"
+  },
+  "dependencies": {
+    "@metaplex-foundation/mpl-token-metadata": "4.0.0",
+    "@metaplex-foundation/umi": "1.5.1",
+    "@metaplex-foundation/umi-program-repository": "1.5.1"
+  }
+}
